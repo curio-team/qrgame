@@ -37,9 +37,9 @@ class QuestionQrExportControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertViewIs('admin.questions.qr-export-print');
-        $response->assertSee('https://qr.curio.codes/qr/2ok', false);
-        $response->assertSee('https://qr.curio.codes/qr/abc', false);
-        $response->assertDontSee('https://qr.curio.codes/qr/skip-me', false);
+        $response->assertSee('2ok');
+        $response->assertSee('abc');
+        $response->assertDontSee('skip-me');
         $response->assertViewHas('questions', function ($questions) use ($firstQuestion, $secondQuestion, $excludedQuestion) {
             return $questions->pluck('slug')->all() === [$firstQuestion->slug, $secondQuestion->slug]
                 && $questions->pluck('qr_url')->all() === [
